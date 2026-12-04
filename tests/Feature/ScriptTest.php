@@ -34,7 +34,7 @@ class ScriptTest extends TestCase
         $this->publishScript();
 
         $this->assertSame(
-            '<script src="' . asset('vendor/apexcharts/apexcharts.js') . '"></script>',
+            '<script src="' . asset('vendor/apexcharts/apexcharts.js') . '?v=' . $this->version() . '"></script>',
             Chart::loadScript()
         );
     }
@@ -46,9 +46,35 @@ class ScriptTest extends TestCase
         config(['apexcharts.script.url' => 'public/vendor/apexcharts/apexcharts.js']);
 
         $this->assertSame(
-            '<script src="' . asset('public/vendor/apexcharts/apexcharts.js') . '"></script>',
+            '<script src="' . asset('public/vendor/apexcharts/apexcharts.js') . '?v=' . $this->version() . '"></script>',
             Chart::loadScript()
         );
+    }
+
+    public function testScriptUrlChangesWhenTheFileIsPublishedAgain()
+    {
+        $this->publishScript();
+
+        $before = Chart::loadScript();
+
+        touch(public_path('vendor/apexcharts/apexcharts.js'), time() + 60);
+        clearstatcache();
+
+        $this->assertNotSame($before, Chart::loadScript());
+    }
+
+    public function testVersionIsAppendedToUrlsWithAQueryString()
+    {
+        $this->publishScript();
+
+        config(['apexcharts.script.url' => 'vendor/apexcharts/apexcharts.js?build=1']);
+
+        $this->assertStringContainsString('apexcharts.js?build=1&v=' . $this->version() . '"', Chart::loadScript());
+    }
+
+    protected function version(): int
+    {
+        return filemtime(public_path('vendor/apexcharts/apexcharts.js'));
     }
 
     public function testCdnCanBeChanged()

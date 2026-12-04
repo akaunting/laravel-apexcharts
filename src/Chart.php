@@ -240,7 +240,10 @@ class Chart
         $path = config('apexcharts.script.cdn', 'https://cdn.jsdelivr.net/npm/apexcharts@4.7.0/dist/apexcharts.min.js');
 
         if ($file && $url && is_file(public_path($file))) {
-            $path = asset($url);
+            // Changes when the file is published again, so browsers don't keep an old version
+            $version = filemtime(public_path($file));
+
+            $path = asset($url) . (str_contains($url, '?') ? '&' : '?') . 'v=' . $version;
         }
 
         return '<script src="' . $path . '"></script>';
