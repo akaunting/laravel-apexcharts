@@ -163,7 +163,7 @@ class Chart
             $options = $options->toArray();
         }
 
-        $this->options = array_replace_recursive($this->options, $options);
+        $this->options = $this->mergeOptions($this->options, $options);
 
         return $this;
     }
@@ -177,10 +177,34 @@ class Chart
         if ($overwrite) {
             $this->options = $options;
         } else {
-            $this->options = array_replace_recursive($this->options, $options);
+            $this->options = $this->mergeOptions($this->options, $options);
         }
 
         return $this;
+    }
+
+    /**
+     * Lists like colors, labels or categories are replaced, not merged by index.
+     */
+    protected function mergeOptions(array $options, array $new): array
+    {
+        if (! config('apexcharts.replace_lists', true)) {
+            return array_replace_recursive($options, $new);
+        }
+
+        foreach ($new as $key => $value) {
+            $current = $options[$key] ?? null;
+
+            if (is_array($value) && is_array($current) && ! array_is_list($value) && ! array_is_list($current)) {
+                $value = $this->mergeOptions($current, $value);
+            } elseif ($value === [] && is_array($current) && ! array_is_list($current)) {
+                continue;
+            }
+
+            $options[$key] = $value;
+        }
+
+        return $options;
     }
 
     public function getOptions(): string

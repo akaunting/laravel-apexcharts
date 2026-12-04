@@ -83,6 +83,48 @@ class OptionsTest extends TestCase
         );
     }
 
+    public function testListsAreReplacedNotMerged()
+    {
+        $chart = (new Chart)
+            ->setColors(['#111', '#222'])
+            ->setXaxisCategories(['Jan', 'Feb', 'Mar'])
+            ->setXaxisCategories(['Apr']);
+
+        $this->assertSame(['#111', '#222'], $chart->options['colors']);
+        $this->assertSame(['Apr'], $chart->options['xaxis']['categories']);
+    }
+
+    public function testListsCanBeMergedLikeBefore()
+    {
+        config(['apexcharts.replace_lists' => false]);
+
+        $chart = (new Chart)
+            ->setXaxisCategories(['Jan', 'Feb', 'Mar'])
+            ->setXaxisCategories(['Apr']);
+
+        $this->assertSame(['Apr', 'Feb', 'Mar'], $chart->options['xaxis']['categories']);
+    }
+
+    public function testNestedOptionsAreStillMerged()
+    {
+        $chart = (new Chart)
+            ->setOptions(['chart' => ['toolbar' => ['show' => true]]])
+            ->setOptions(['chart' => []]);
+
+        $this->assertTrue($chart->options['chart']['toolbar']['show']);
+        $this->assertSame('line', $chart->options['chart']['type']);
+        $this->assertTrue($chart->options['chart']['zoom']['enabled']);
+    }
+
+    public function testMultipleYaxisCanReplaceSingleYaxis()
+    {
+        $chart = (new Chart)
+            ->setYaxisMin(0)
+            ->setOptions(['yaxis' => [['title' => ['text' => 'A']], ['opposite' => true]]]);
+
+        $this->assertSame([['title' => ['text' => 'A']], ['opposite' => true]], $chart->options['yaxis']);
+    }
+
     public function testTooltipThemeAcceptsThemeName()
     {
         $chart = (new Chart)->setTooltipTheme('dark');

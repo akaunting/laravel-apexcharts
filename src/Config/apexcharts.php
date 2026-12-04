@@ -24,6 +24,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Replace Lists
+    |--------------------------------------------------------------------------
+    |
+    | When true, lists like colors, labels or categories passed to setOption()
+    | or setOptions() replace the current ones. Set it to false to merge them
+    | by index like versions before 5.0.
+    |
+    */
+
+    'replace_lists' => true,
+
+    /*
+    |--------------------------------------------------------------------------
     | ApexCharts Default Options
     |--------------------------------------------------------------------------
     |
