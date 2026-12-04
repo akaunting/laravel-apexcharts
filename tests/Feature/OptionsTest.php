@@ -99,6 +99,15 @@ class OptionsTest extends TestCase
         $this->assertSame('2026', $options['subtitle']['text']);
     }
 
+    public function testLinesAndMarkersFollowChartColorsByDefault()
+    {
+        $options = (new Chart)->setColors(['#ff0000', '#00aa00'])->options;
+
+        $this->assertSame(['#ff0000', '#00aa00'], $options['colors']);
+        $this->assertArrayNotHasKey('colors', $options['stroke']);
+        $this->assertArrayNotHasKey('colors', $options['markers']);
+    }
+
     public function testListsAreReplacedNotMerged()
     {
         $chart = (new Chart)
