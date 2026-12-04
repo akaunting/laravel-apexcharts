@@ -146,7 +146,8 @@ class Chart
             $data = $data->toArray();
         }
 
-        if ($type == 'donut') {
+        // These chart types expect a flat list of numbers instead of named datasets
+        if (in_array($type, ['donut', 'pie', 'radialBar', 'polarArea'], true)) {
             return $this->setSeries($data);
         }
 

@@ -108,6 +108,24 @@ class OptionsTest extends TestCase
         $this->assertArrayNotHasKey('colors', $options['markers']);
     }
 
+    public function testNonAxisChartsUseFlatSeries()
+    {
+        foreach (['donut', 'pie', 'radialBar', 'polarArea'] as $type) {
+            $chart = (new Chart)->setType($type)->setDataset('Products', $type, collect([60, 40]));
+
+            $this->assertSame([60, 40], $chart->options['series'], $type);
+            $this->assertSame([60, 40], $chart->getSeries(), $type);
+        }
+    }
+
+    public function testAxisChartsUseNamedDatasets()
+    {
+        $series = (new Chart)->setType('bar')->setDataset('Sales', 'bar', [1, 2])->getSeries();
+
+        $this->assertSame('Sales', $series[0]->name);
+        $this->assertSame([1, 2], $series[0]->data);
+    }
+
     public function testListsAreReplacedNotMerged()
     {
         $chart = (new Chart)
