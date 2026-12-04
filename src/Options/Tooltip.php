@@ -18,7 +18,7 @@ trait Tooltip
 
     public bool $tooltipInverseOrder = false;
 
-    public mixed $tooltipCustom;
+    public mixed $tooltipCustom = null;
 
     public bool $tooltipFillSeriesColor = false;
 

@@ -26,15 +26,15 @@ trait Legend
 
     public int|string $legendFontWeight = 400;
 
-    public mixed $legendFormatter;
+    public mixed $legendFormatter = null;
 
     public bool $legendInverseOrder = false;
 
-    public int $legendWidth;
+    public ?int $legendWidth = null;
 
-    public int $legendHeight;
+    public ?int $legendHeight = null;
 
-    public mixed $legendTooltipHoverFormatter;
+    public mixed $legendTooltipHoverFormatter = null;
 
     public array $legendCustomLegendItems = [];
 
@@ -285,7 +285,7 @@ trait Legend
         return $this;
     }
 
-    public function getLegendWidth(): int
+    public function getLegendWidth(): ?int
     {
         return $this->legendWidth;
     }
@@ -303,7 +303,7 @@ trait Legend
         return $this;
     }
 
-    public function getLegendHeight(): int
+    public function getLegendHeight(): ?int
     {
         return $this->legendHeight;
     }

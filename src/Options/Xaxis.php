@@ -14,17 +14,17 @@ trait Xaxis
 
     public string $xaxisTickPlacement = 'between';
 
-    public int|float $xaxisMin;
+    public int|float|null $xaxisMin = null;
 
-    public int|float $xaxisMax;
+    public int|float|null $xaxisMax = null;
 
-    public int $xaxisRange;
+    public ?int $xaxisRange = null;
 
     public bool $xaxisFloating = false;
 
-    public int $xaxisDecimalsInFloat;
+    public ?int $xaxisDecimalsInFloat = null;
 
-    public array $xaxisOverwriteCategories;
+    public ?array $xaxisOverwriteCategories = null;
 
     public string $xaxisPosition = 'bottom';
 
@@ -135,7 +135,7 @@ trait Xaxis
         return $this;
     }
 
-    public function getXaxisMin(): int|float
+    public function getXaxisMin(): int|float|null
     {
         return $this->xaxisMin;
     }
@@ -153,7 +153,7 @@ trait Xaxis
         return $this;
     }
 
-    public function getXaxisMax(): int|float
+    public function getXaxisMax(): int|float|null
     {
         return $this->xaxisMax;
     }
@@ -171,7 +171,7 @@ trait Xaxis
         return $this;
     }
 
-    public function getXaxisRange(): int
+    public function getXaxisRange(): ?int
     {
         return $this->xaxisRange;
     }
@@ -207,7 +207,7 @@ trait Xaxis
         return $this;
     }
 
-    public function getXaxisDecimalsInFloat(): int
+    public function getXaxisDecimalsInFloat(): ?int
     {
         return $this->xaxisDecimalsInFloat;
     }
@@ -225,7 +225,7 @@ trait Xaxis
         return $this;
     }
 
-    public function getXaxisOverwriteCategories(): array
+    public function getXaxisOverwriteCategories(): ?array
     {
         return $this->xaxisOverwriteCategories;
     }

@@ -30,9 +30,9 @@ trait Markers
 
     public int $markersOffsetY = 0;
 
-    public mixed $markersOnClick;
+    public mixed $markersOnClick = null;
 
-    public mixed $markersOnDblClick;
+    public mixed $markersOnDblClick = null;
 
     public bool $markersShowNullDataPoints = true;
 

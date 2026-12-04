@@ -10,7 +10,7 @@ trait ForecastDataPoints
 
     public int|float $forecastDataPointsFillOpacity = 0.5;
 
-    public int $forecastDataPointsStrokeWidth;
+    public ?int $forecastDataPointsStrokeWidth = null;
 
     public int $forecastDataPointsDashArray = 4;
 
@@ -63,7 +63,7 @@ trait ForecastDataPoints
         return $this;
     }
 
-    public function getForecastDataPointsStrokeWidth(): int
+    public function getForecastDataPointsStrokeWidth(): ?int
     {
         return $this->forecastDataPointsStrokeWidth;
     }

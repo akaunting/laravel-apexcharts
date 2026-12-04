@@ -15,9 +15,9 @@ trait Responsive
 {
     public array $responsive = [];
 
-    public int $responsiveBreakpoint;
+    public ?int $responsiveBreakpoint = null;
 
-    public array|object $responsiveOptions;
+    public array|object|null $responsiveOptions = null;
 
     public function setResponsive(array|Collection $responsive): Chart
     {
@@ -59,7 +59,7 @@ trait Responsive
         return $this->setFirstResponsive('breakpoint', $responsiveBreakpoint);
     }
 
-    public function getResponsiveBreakpoint(): int
+    public function getResponsiveBreakpoint(): ?int
     {
         return $this->responsiveBreakpoint;
     }
@@ -74,7 +74,7 @@ trait Responsive
         return $this->setFirstResponsive('options', $responsiveOptions);
     }
 
-    public function getResponsiveOptions(): array|object
+    public function getResponsiveOptions(): array|object|null
     {
         return $this->responsiveOptions;
     }

@@ -6,11 +6,11 @@ use Akaunting\Apexcharts\Chart;
 
 trait States
 {
-    public array $statesNormal;
+    public ?array $statesNormal = null;
 
-    public array $statesHover;
+    public ?array $statesHover = null;
 
-    public array $statesActive;
+    public ?array $statesActive = null;
 
     public function setStatesNormal(array $statesNormal): Chart
     {
@@ -25,7 +25,7 @@ trait States
         return $this;
     }
 
-    public function getStatesNormal(): array
+    public function getStatesNormal(): ?array
     {
         return $this->statesNormal;
     }
@@ -43,7 +43,7 @@ trait States
         return $this;
     }
 
-    public function getStatesHover(): array
+    public function getStatesHover(): ?array
     {
         return $this->statesHover;
     }
@@ -61,7 +61,7 @@ trait States
         return $this;
     }
 
-    public function getStatesActive(): array
+    public function getStatesActive(): ?array
     {
         return $this->statesActive;
     }

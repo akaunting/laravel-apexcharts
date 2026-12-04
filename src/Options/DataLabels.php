@@ -8,9 +8,9 @@ trait DataLabels
 {
     public bool $dataLabelsEnabled = true;
 
-    public array $dataLabelsEnabledOnSeries;
+    public ?array $dataLabelsEnabledOnSeries = null;
 
-    public mixed $dataLabelsFormatter;
+    public mixed $dataLabelsFormatter = null;
 
     public string $dataLabelsTextAnchor = 'middle';
 
@@ -57,7 +57,7 @@ trait DataLabels
         return $this;
     }
 
-    public function getDataLabelsEnabledOnSeries(): array
+    public function getDataLabelsEnabledOnSeries(): ?array
     {
         return $this->dataLabelsEnabledOnSeries;
     }

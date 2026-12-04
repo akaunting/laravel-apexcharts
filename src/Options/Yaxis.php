@@ -32,7 +32,7 @@ trait Yaxis
 
     public bool $yaxisFloating = false;
 
-    public int $yaxisDecimalsInFloat;
+    public ?int $yaxisDecimalsInFloat = null;
 
     public array $yaxisLabels = [];
 
@@ -295,7 +295,7 @@ trait Yaxis
         return $this;
     }
 
-    public function getYaxisDecimalsInFloat(): int
+    public function getYaxisDecimalsInFloat(): ?int
     {
         return $this->yaxisDecimalsInFloat;
     }
