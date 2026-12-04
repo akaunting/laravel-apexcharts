@@ -47,6 +47,8 @@ jobs:
 
       - name: Install dependencies
         run: |
+          # Laravel 10 and 11 are end of life and have security advisories, so Composer would refuse to install them
+          composer config audit.block-insecure false
           composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
           composer update --${{ matrix.stability }} --prefer-dist --no-interaction
 
