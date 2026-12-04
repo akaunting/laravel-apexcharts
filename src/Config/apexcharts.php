@@ -83,6 +83,8 @@ return [
 
         'labels' => [],
 
+        /*
+        Disable this config lines..
         'title' => [
             'text' => []
         ],
@@ -91,6 +93,7 @@ return [
             'text' => 'undefined',
             'align' => 'left',
         ],
+        */
 
         'xaxis' => [
             'categories' => [],

@@ -83,6 +83,22 @@ class OptionsTest extends TestCase
         );
     }
 
+    public function testNoTitleOrSubtitleByDefault()
+    {
+        $options = (new Chart)->options;
+
+        $this->assertArrayNotHasKey('title', $options);
+        $this->assertArrayNotHasKey('subtitle', $options);
+    }
+
+    public function testTitleAndSubtitleCanBeSet()
+    {
+        $options = (new Chart)->setTitle('Sales')->setSubtitle('2026')->options;
+
+        $this->assertSame('Sales', $options['title']['text']);
+        $this->assertSame('2026', $options['subtitle']['text']);
+    }
+
     public function testListsAreReplacedNotMerged()
     {
         $chart = (new Chart)
