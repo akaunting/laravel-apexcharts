@@ -55,6 +55,8 @@ $chart->setOption([
 ]);
 ```
 
+Lists like `colors`, `labels` or `categories` passed to `setOption()` or `setOptions()` replace the current ones. Set `replace_lists` to `false` to merge them by index like before 5.0.
+
 ## Usage
 
 ### Blade
@@ -112,7 +114,7 @@ $chart = (new Chart)->setType('bar')
     ]);
 ```
 
-> Raw JavaScript only works with the Blade `script()` output. It can't be sent as JSON via `toVue()` / `toJson()`, so define formatters on the JavaScript side when using Vue.
+> Raw JavaScript only works with the Blade `script()` output. It can't be sent as JSON, so `toVue()` / `toJson()` leave it out. Define formatters on the JavaScript side when using Vue.
 
 ### Responsive
 
@@ -213,6 +215,15 @@ defineProps({
 });
 </script>
 ```
+
+## Upgrading to 5.0
+
+- ApexCharts is updated from `3.35.1` to `4.7.0`. Re-publish the assets with `php artisan vendor:publish --tag=apexcharts --force`. This also overwrites `config/apexcharts.php`, so back it up first.
+- If your document root is the project root, set `script.url` in the config as shown above.
+- Lists passed to `setOption()` / `setOptions()` are replaced instead of merged. Set `replace_lists` to `false` to keep the old behavior.
+- The default config no longer sets `title`, `subtitle`, `stroke.colors` and `markers.colors`, so lines and markers follow `setColors()`.
+- `pie`, `radialBar` and `polarArea` datasets are sent as a flat list of numbers like `donut`.
+- Dataset `options()` are sent with the series, and `toVue()` reads `height` and `width` from the chart options.
 
 ## Testing
 
