@@ -23,13 +23,19 @@ composer require akaunting/laravel-apexcharts
 
 ### 2. Publish
 
-Publish configuration
+Publish the configuration and ApexCharts to `public/vendor/apexcharts`
 
 ```bash
 php artisan vendor:publish --tag=apexcharts
 ```
 
-This also publishes ApexCharts to `public/vendor/apexcharts`. Re-publish it with `--force` after updating the package.
+After updating the package, re-publish only ApexCharts, so your configuration is kept:
+
+```bash
+php artisan vendor:publish --tag=apexcharts-assets --force
+```
+
+Each part can also be published on its own with the `apexcharts-config`, `apexcharts-assets` and `apexcharts-views` tags. Publish the views only if you need to change them, published views don't get the fixes of later versions.
 
 ### 3. Configure
 
@@ -233,10 +239,12 @@ defineProps({
 
 ## Upgrading to 5.0
 
-- ApexCharts is updated from `3.35.1` to `4.7.0`. Re-publish the assets with `php artisan vendor:publish --tag=apexcharts --force`. This also overwrites `config/apexcharts.php`, so back it up first.
+- ApexCharts is updated from `3.35.1` to `4.7.0`. Re-publish the assets with `php artisan vendor:publish --tag=apexcharts-assets --force`.
+- The `apexcharts` tag doesn't publish the views anymore. If you published them before and didn't change them, delete `resources/views/vendor/apexcharts`, so the charts use the new views. If you changed them, compare them with the new `script.blade.php`.
+- New config keys (`script`, `replace_lists`, `escape`, `allowed_tags`, `locale`) have defaults, so an old published `config/apexcharts.php` keeps working.
 - If your document root is the project root, set `script.url` in the config as shown above.
 - Lists passed to `setOption()` / `setOptions()` are replaced instead of merged. Set `replace_lists` to `false` to keep the old behavior.
-- The default config no longer sets `title`, `subtitle`, `stroke.colors` and `markers.colors`, so lines and markers follow `setColors()`.
+- The default config no longer sets `title`, `subtitle`, `stroke.colors` and `markers.colors`, so lines and markers follow `setColors()`. Remove them from your published config too, if you didn't change them.
 - Labels, categories and series names only render the tags in `allowed_tags`. Set `escape` to `false` to keep the old behavior.
 - Charts follow the app locale. Set `locale` to `en` in the config to keep them in English.
 - `pie`, `radialBar` and `polarArea` datasets are sent as a flat list of numbers like `donut`.

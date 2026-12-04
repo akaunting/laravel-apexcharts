@@ -25,11 +25,17 @@ class Provider extends ServiceProvider
     {
         $this->loadViewsFrom(__DIR__ . '/Views', 'apexcharts');
 
-        $this->publishes([
-            __DIR__ . '/Config/apexcharts.php'  => config_path('apexcharts.php'),
-            __DIR__ . '/Public'                 => public_path('vendor/apexcharts'),
-            __DIR__ . '/Views'                  => resource_path('views/vendor/apexcharts'),
-        ], 'apexcharts');
+        $config = [__DIR__ . '/Config/apexcharts.php' => config_path('apexcharts.php')];
+        $assets = [__DIR__ . '/Public' => public_path('vendor/apexcharts')];
+        $views = [__DIR__ . '/Views' => resource_path('views/vendor/apexcharts')];
+
+        // Separate tags, so assets can be updated without overwriting the config or views
+        $this->publishes($config, 'apexcharts-config');
+        $this->publishes($assets, 'apexcharts-assets');
+        $this->publishes($views, 'apexcharts-views');
+
+        // Config and assets are enough to start. Published views don't get the fixes of later versions.
+        $this->publishes($config + $assets, 'apexcharts');
 
         $this->registerBladeDirectives();
     }
