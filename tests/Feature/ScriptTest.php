@@ -67,6 +67,19 @@ class ScriptTest extends TestCase
         $this->assertStringContainsString('cdn.jsdelivr.net', Chart::loadScript());
     }
 
+    public function testChartScriptWaitsForThePageAndKeepsGlobalsClean()
+    {
+        $chart = (new Chart)->setType('bar');
+
+        $script = $chart->script()->render();
+
+        $this->assertStringContainsString("document.addEventListener('DOMContentLoaded', apexChartRender)", $script);
+        $this->assertStringContainsString('window.chart_' . $chart->getId() . '.render();', $script);
+        $this->assertStringContainsString('window.chart_' . $chart->getId() . ' = new ApexCharts', $script);
+        $this->assertStringContainsString('(function () {', $script);
+        $this->assertStringNotContainsString("\n    var options", $script);
+    }
+
     public function testBladeDirectiveLoadsScript()
     {
         $html = $this->app['blade.compiler']->compileString('@apexchartsScripts');

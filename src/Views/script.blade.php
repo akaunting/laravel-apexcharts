@@ -1,7 +1,18 @@
 <script type="text/javascript"><!--
-    var options = {!! $chart->getOptions() !!};
+    (function () {
+        var options = {!! $chart->getOptions() !!};
 
-    var chart_{{ $chart->getId() }} = new ApexCharts(document.querySelector("#{!! $chart->getId() !!}"), options);
+        var apexChartRender = function () {
+            window.chart_{{ $chart->getId() }} = new ApexCharts(document.querySelector("#{!! $chart->getId() !!}"), options);
 
-    chart_{{ $chart->getId() }}.render();
+            window.chart_{{ $chart->getId() }}.render();
+        };
+
+        // Wait for the page when ApexCharts is loaded after this script, e.g. at the end of the body
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', apexChartRender);
+        } else {
+            apexChartRender();
+        }
+    })();
 //--></script>
