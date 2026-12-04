@@ -6,6 +6,11 @@
             window.chart_{{ $chart->getId() }} = new ApexCharts(document.querySelector("#{!! $chart->getId() !!}"), options);
 
             window.chart_{{ $chart->getId() }}.render();
+
+            // Shows allowed tags like <b> in axis labels, the helper comes with the ApexCharts script
+            if (window.apexChartsSvgTags) {
+                window.apexChartsSvgTags(document.querySelector("#{!! $chart->getId() !!}"));
+            }
         };
 
         // Wait for the page when ApexCharts is loaded after this script, e.g. at the end of the body

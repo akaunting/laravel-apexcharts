@@ -362,6 +362,27 @@ class Chart
             $path = asset($url) . (str_contains($url, '?') ? '&' : '?') . 'v=' . $version;
         }
 
-        return '<script src="' . $path . '"></script>';
+        return '<script src="' . $path . '"></script>' . static::svgTagsScript();
+    }
+
+    protected static function svgTagsScript(): string
+    {
+        if (! config('apexcharts.escape', true)) {
+            return '';
+        }
+
+        // Only plain tag names, they are used in a regular expression
+        $tags = array_filter(
+            (array) config('apexcharts.allowed_tags', []),
+            fn ($tag) => is_string($tag) && preg_match('/^[a-z][a-z0-9]*$/i', $tag)
+        );
+
+        $tags = array_map('strtolower', $tags);
+
+        if (! $tags) {
+            return '';
+        }
+
+        return "\n" . ViewFacade::make('apexcharts::svg-tags', ['tags' => $tags])->render();
     }
 }

@@ -59,6 +59,8 @@ Lists like `colors`, `labels` or `categories` passed to `setOption()` or `setOpt
 
 ApexCharts shows labels, categories and series names as HTML in the legend and tooltip. With `escape` enabled (default), only the tags in `allowed_tags` like `<b>` or `<i>` work, and only without attributes. Any other tag is shown as text, so user input like category names can't add JavaScript to the page. Set `escape` to `false` to allow any HTML.
 
+Axis labels are drawn as SVG, which can't show HTML. The `@apexchartsScripts` directive adds a small helper that turns the allowed tags in them into SVG styles, so `<b>` is bold there too. With Vue, axis labels show the tags as text.
+
 ## Usage
 
 ### Blade

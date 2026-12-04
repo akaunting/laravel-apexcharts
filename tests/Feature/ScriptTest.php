@@ -25,7 +25,7 @@ class ScriptTest extends TestCase
     {
         $this->assertSame(
             '<script src="https://cdn.jsdelivr.net/npm/apexcharts@4.7.0/dist/apexcharts.min.js"></script>',
-            Chart::loadScript()
+            $this->scriptTag()
         );
     }
 
@@ -35,7 +35,7 @@ class ScriptTest extends TestCase
 
         $this->assertSame(
             '<script src="' . asset('vendor/apexcharts/apexcharts.js') . '?v=' . $this->version() . '"></script>',
-            Chart::loadScript()
+            $this->scriptTag()
         );
     }
 
@@ -47,7 +47,7 @@ class ScriptTest extends TestCase
 
         $this->assertSame(
             '<script src="' . asset('public/vendor/apexcharts/apexcharts.js') . '?v=' . $this->version() . '"></script>',
-            Chart::loadScript()
+            $this->scriptTag()
         );
     }
 
@@ -72,6 +72,12 @@ class ScriptTest extends TestCase
         $this->assertStringContainsString('apexcharts.js?build=1&v=' . $this->version() . '"', Chart::loadScript());
     }
 
+    protected function scriptTag(): string
+    {
+        return strtok(Chart::loadScript(), "
+");
+    }
+
     protected function version(): int
     {
         return filemtime(public_path('vendor/apexcharts/apexcharts.js'));
@@ -81,7 +87,7 @@ class ScriptTest extends TestCase
     {
         config(['apexcharts.script.cdn' => 'https://example.com/apexcharts.js']);
 
-        $this->assertSame('<script src="https://example.com/apexcharts.js"></script>', Chart::loadScript());
+        $this->assertSame('<script src="https://example.com/apexcharts.js"></script>', $this->scriptTag());
     }
 
     public function testLocalScriptCanBeDisabled()
@@ -104,6 +110,45 @@ class ScriptTest extends TestCase
         $this->assertStringContainsString('window.chart_' . $chart->getId() . ' = new ApexCharts', $script);
         $this->assertStringContainsString('(function () {', $script);
         $this->assertStringNotContainsString("\n    var options", $script);
+    }
+
+    public function testSvgTagsScriptIsAddedOnce()
+    {
+        $html = Chart::loadScript();
+
+        $this->assertSame(1, substr_count($html, 'window.apexChartsSvgTags = window.apexChartsSvgTags ||'));
+        $this->assertStringContainsString('["b","strong","i","em","u","br","small","sub","sup"]', $html);
+    }
+
+    public function testSvgTagsScriptOnlyHasValidTags()
+    {
+        config(['apexcharts.allowed_tags' => ['B', 'x|y', '<i>', 'sup']]);
+
+        $this->assertStringContainsString('var tags = ["b","sup"];', Chart::loadScript());
+    }
+
+    public function testSvgTagsScriptIsLeftOutWithoutAllowedTags()
+    {
+        config(['apexcharts.allowed_tags' => []]);
+
+        $this->assertStringNotContainsString('apexChartsSvgTags', Chart::loadScript());
+
+        config(['apexcharts.allowed_tags' => ['b'], 'apexcharts.escape' => false]);
+
+        $this->assertStringNotContainsString('apexChartsSvgTags', Chart::loadScript());
+    }
+
+    public function testChartScriptConvertsSvgTags()
+    {
+        $chart = (new Chart)->setType('bar');
+
+        $this->assertStringContainsString(
+            'window.apexChartsSvgTags(document.querySelector("#' . $chart->getId() . '"));',
+            $chart->script()->render()
+        );
+
+        // Blade directives in the view would print the whole script into it
+        $this->assertSame(0, substr_count($chart->script()->render(), '<script src='));
     }
 
     public function testBladeDirectiveLoadsScript()
