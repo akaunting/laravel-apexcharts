@@ -57,6 +57,8 @@ $chart->setOption([
 
 Lists like `colors`, `labels` or `categories` passed to `setOption()` or `setOptions()` replace the current ones. Set `replace_lists` to `false` to merge them by index like before 5.0.
 
+ApexCharts shows labels, categories and series names as HTML in the legend and tooltip. With `escape` enabled (default), only the tags in `allowed_tags` like `<b>` or `<i>` work, and only without attributes. Any other tag is shown as text, so user input like category names can't add JavaScript to the page. Set `escape` to `false` to allow any HTML.
+
 ## Usage
 
 ### Blade
@@ -222,6 +224,7 @@ defineProps({
 - If your document root is the project root, set `script.url` in the config as shown above.
 - Lists passed to `setOption()` / `setOptions()` are replaced instead of merged. Set `replace_lists` to `false` to keep the old behavior.
 - The default config no longer sets `title`, `subtitle`, `stroke.colors` and `markers.colors`, so lines and markers follow `setColors()`.
+- Labels, categories and series names only render the tags in `allowed_tags`. Set `escape` to `false` to keep the old behavior.
 - `pie`, `radialBar` and `polarArea` datasets are sent as a flat list of numbers like `donut`.
 - Dataset `options()` are sent with the series, and `toVue()` reads `height` and `width` from the chart options.
 

@@ -28,6 +28,7 @@ use Balping\JsonRaw\Encoder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\View as ViewFacade;
 use Illuminate\View\View;
+use JsonSerializable;
 
 class Chart
 {
@@ -213,7 +214,77 @@ class Chart
 
     public function getOptions(): string
     {
-        return Encoder::encode($this->options);
+        return Encoder::encode($this->escapeOptions($this->options));
+    }
+
+    /**
+     * ApexCharts shows labels, categories and series names as HTML in the legend and tooltip,
+     * so tags in them are escaped.
+     */
+    protected function escapeOptions(array $options): array
+    {
+        if (! config('apexcharts.escape', true)) {
+            return $options;
+        }
+
+        if (isset($options['labels']) && is_array($options['labels'])) {
+            $options['labels'] = $this->escapeHtml($options['labels']);
+        }
+
+        if (isset($options['xaxis']['categories']) && is_array($options['xaxis']['categories'])) {
+            $options['xaxis']['categories'] = $this->escapeHtml($options['xaxis']['categories']);
+        }
+
+        if (isset($options['series']) && is_array($options['series'])) {
+            $options['series'] = $this->escapeSeries($options['series']);
+        }
+
+        return $options;
+    }
+
+    protected function escapeSeries(array $series): array
+    {
+        if (! config('apexcharts.escape', true)) {
+            return $series;
+        }
+
+        foreach ($series as $key => $serie) {
+            if ($serie instanceof JsonSerializable) {
+                $serie = $serie->jsonSerialize();
+            }
+
+            if (is_array($serie) && isset($serie['name'])) {
+                $serie['name'] = $this->escapeHtml($serie['name']);
+            }
+
+            $series[$key] = $serie;
+        }
+
+        return $series;
+    }
+
+    protected function escapeHtml(mixed $value): mixed
+    {
+        if (is_array($value)) {
+            return array_map(fn ($item) => $this->escapeHtml($item), $value);
+        }
+
+        if (! is_string($value) || ! str_contains($value, '<')) {
+            return $value;
+        }
+
+        $allowed = array_map('strtolower', config('apexcharts.allowed_tags', []));
+
+        return preg_replace_callback('/<(\/?)([a-z][a-z0-9]*)\b[^>]*>|</i', function ($match) use ($allowed) {
+            // Allowed tags are kept without their attributes, so they can't run any JavaScript
+            if (isset($match[2]) && in_array(strtolower($match[2]), $allowed, true)) {
+                return '<' . $match[1] . strtolower($match[2]) . '>';
+            }
+
+            // A zero width space after "<" stops the browser from reading it as a tag. Entities
+            // like &lt; can't be used, they would show up as they are in the axis labels.
+            return "<\u{200B}" . substr($match[0], 1);
+        }, $value);
     }
 
     public function container(?string $container = null): Chart|View

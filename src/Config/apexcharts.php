@@ -37,6 +37,23 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Escape
+    |--------------------------------------------------------------------------
+    |
+    | ApexCharts shows labels, categories and series names as HTML in the
+    | legend and tooltip. When true, HTML tags in them are escaped, so user
+    | input can't add HTML or JavaScript to the page.
+    |
+    | Tags in "allowed_tags" still work, but only without attributes.
+    |
+    */
+
+    'escape' => true,
+
+    'allowed_tags' => ['b', 'strong', 'i', 'em', 'u', 'br', 'small', 'sub', 'sup'],
+
+    /*
+    |--------------------------------------------------------------------------
     | ApexCharts Default Options
     |--------------------------------------------------------------------------
     |
