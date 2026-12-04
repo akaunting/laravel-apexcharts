@@ -3,8 +3,9 @@
 namespace Akaunting\Apexcharts\Support;
 
 use Illuminate\Support\Collection;
+use JsonSerializable;
 
-class DatasetClass
+class DatasetClass implements JsonSerializable
 {
     public string $name = 'Undefined';
 
@@ -45,6 +46,10 @@ class DatasetClass
 
     public function options(array|Collection $options, bool $overwrite = false): DatasetClass
     {
+        if ($options instanceof Collection) {
+            $options = $options->toArray();
+        }
+
         if ($overwrite) {
             $this->options = $options;
         } else {
@@ -52,6 +57,18 @@ class DatasetClass
         }
 
         return $this;
+    }
+
+    /**
+     * ApexCharts reads series options like color or group from the series itself.
+     */
+    public function jsonSerialize(): array
+    {
+        return [
+            'name' => $this->name,
+            'type' => $this->type,
+            'data' => $this->data,
+        ] + $this->options;
     }
 
     /**
