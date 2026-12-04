@@ -16,7 +16,7 @@ trait Formatter
     public function toVue(): array
     {
         // Raw JavaScript can't be sent as JSON, so it is left out instead of breaking all options
-        $options = json_decode(json_encode($this->withoutRaw($this->escapeOptions($this->options))), true);
+        $options = json_decode(json_encode($this->withoutRaw($this->escapeOptions($this->withLocale($this->options)))), true);
 
         unset($options['series']);
 

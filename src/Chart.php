@@ -214,7 +214,52 @@ class Chart
 
     public function getOptions(): string
     {
-        return Encoder::encode($this->escapeOptions($this->options));
+        return Encoder::encode($this->escapeOptions($this->withLocale($this->options)));
+    }
+
+    /**
+     * Uses the chart locale, then the config locale, then the app locale. ApexCharts doesn't
+     * render at all when the locale isn't in the locales, so the bundled one is added,
+     * or the locale is dropped if there is none.
+     */
+    protected function withLocale(array $options): array
+    {
+        $locale = $options['chart']['defaultLocale'] ?? config('apexcharts.locale') ?? app()->getLocale();
+
+        if (! is_string($locale) || $locale === 'en') {
+            return $options;
+        }
+
+        $locales = (array) ($options['chart']['locales'] ?? []);
+
+        foreach ($locales as $item) {
+            if (is_array($item) && ($item['name'] ?? null) === $locale) {
+                $options['chart']['defaultLocale'] = $locale;
+
+                return $options;
+            }
+        }
+
+        // Accepts app locales like "pt_BR" for the bundled "pt-br" file
+        $name = strtolower(str_replace('_', '-', $locale));
+
+        // Only plain locale names, so the locale can't point to another file
+        $file = __DIR__ . '/Public/locales/' . $name . '.json';
+
+        $bundled = preg_match('/^[a-z]{2,3}(-[a-z]+)?$/', $name) && is_file($file)
+            ? json_decode(file_get_contents($file), true)
+            : null;
+
+        if (! is_array($bundled) || ! isset($bundled['name'])) {
+            unset($options['chart']['defaultLocale']);
+
+            return $options;
+        }
+
+        $options['chart']['locales'] = array_merge($locales, [$bundled]);
+        $options['chart']['defaultLocale'] = $bundled['name'];
+
+        return $options;
     }
 
     /**

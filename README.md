@@ -138,6 +138,17 @@ $chart->setResponsive([
 ]);
 ```
 
+### Locale
+
+Month and day names, and the toolbar texts, follow the app locale using the bundled ApexCharts locales. Set `locale` in the config to use another one for all charts, or change it for a single chart:
+
+```php
+$chart = (new Chart)->setType('line')
+    ->setDefaultLocale('de'); // e.g. "de", "tr" or "pt_BR"
+```
+
+If the locale isn't bundled, English is used. To use your own translations, pass them with `setLocales()`.
+
 ### Vue
 
 If you're using Vue and Inertia, install Apexcharts and their Vue 3 adapter:
@@ -225,6 +236,7 @@ defineProps({
 - Lists passed to `setOption()` / `setOptions()` are replaced instead of merged. Set `replace_lists` to `false` to keep the old behavior.
 - The default config no longer sets `title`, `subtitle`, `stroke.colors` and `markers.colors`, so lines and markers follow `setColors()`.
 - Labels, categories and series names only render the tags in `allowed_tags`. Set `escape` to `false` to keep the old behavior.
+- Charts follow the app locale. Set `locale` to `en` in the config to keep them in English.
 - `pie`, `radialBar` and `polarArea` datasets are sent as a flat list of numbers like `donut`.
 - Dataset `options()` are sent with the series, and `toVue()` reads `height` and `width` from the chart options.
 

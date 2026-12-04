@@ -54,6 +54,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Locale
+    |--------------------------------------------------------------------------
+    |
+    | Month and day names, and the toolbar texts, follow the app locale using
+    | the bundled ApexCharts locales. Set a locale like "de" to use it for all
+    | charts instead. setDefaultLocale() still changes it for a single chart.
+    |
+    */
+
+    'locale' => null,
+
+    /*
+    |--------------------------------------------------------------------------
     | ApexCharts Default Options
     |--------------------------------------------------------------------------
     |
