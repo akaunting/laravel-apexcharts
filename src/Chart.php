@@ -69,18 +69,21 @@ class Chart
     {
         $this->type = $type;
 
-        $this->setOption([
-            'chart' => [
-                'type' => $type,
-            ],
-        ]);
+        // ApexCharts can't render with a null type, so the default type is kept instead
+        if ($type !== null) {
+            $this->setOption([
+                'chart' => [
+                    'type' => $type,
+                ],
+            ]);
+        }
 
         return $this;
     }
 
     public function getType(): string
     {
-        return $this->type ? $this->type : $this->datasets[0]->type;
+        return $this->type ?? $this->options['chart']['type'] ?? $this->datasets[0]->type ?? 'line';
     }
 
     public function setColor(string $color): Chart

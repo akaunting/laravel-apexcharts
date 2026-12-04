@@ -226,8 +226,40 @@ class OptionsTest extends TestCase
         $this->assertSame('sales', $chart->getChartId());
     }
 
-    public function testTypeCanBeNull()
+    public function testTypeFallsBackToLineWithoutDatasets()
     {
+        $chart = (new Chart)->setType(null);
+
+        $this->assertSame('line', $chart->getType());
+        $this->assertSame('line', $chart->toVue()['type']);
+    }
+
+    public function testTypeFallsBackToLineForFlatSeries()
+    {
+        $chart = (new Chart)->setType(null)->setDataset('Products', 'pie', [60, 40]);
+
+        $this->assertSame('line', $chart->getType());
+    }
+
+    public function testNullTypeKeepsThePreviousType()
+    {
+        $chart = (new Chart)->setType('bar')->setType(null);
+
+        $this->assertSame('bar', $chart->getType());
+        $this->assertSame('bar', $chart->options['chart']['type']);
+    }
+
+    public function testNullTypeIsNotSentToApexcharts()
+    {
+        $chart = (new Chart)->setType(null);
+
+        $this->assertSame('line', $chart->options['chart']['type']);
+    }
+
+    public function testTypeFallsBackToFirstDatasetWithoutDefaultType()
+    {
+        config(['apexcharts.options.chart.type' => null]);
+
         $chart = (new Chart)->setType(null)->setDataset('Sales', 'bar', [1, 2]);
 
         $this->assertSame('bar', $chart->getType());
